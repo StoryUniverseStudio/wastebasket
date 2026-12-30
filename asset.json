@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "wastebasket",
+  "title": "Wastebasket",
+  "description": "One adjustable plastic wastebasket for Blender, round, square or between.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/wastebasket",
+  "tags": [
+    "bin",
+    "dorm",
+    "modern",
+    "office",
+    "plastic",
+    "rubbish",
+    "trash"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
