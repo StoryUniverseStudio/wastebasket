@@ -1,24 +1,59 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "wastebasket",
   "title": "Wastebasket",
   "description": "One adjustable plastic wastebasket for Blender, round, square or between.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/wastebasket",
-  "tags": [
-    "bin",
-    "dorm",
-    "modern",
-    "office",
-    "plastic",
-    "rubbish",
-    "trash"
-  ],
+  "tags": ["bin", "dorm", "modern", "office", "plastic", "rubbish", "trash"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "bin", "name": "Bin", "offer": {"kind": "node_group", "name": "Wastebasket"}, "settings": {"Seed": 1}},
+    {
+      "id": "round-bin",
+      "name": "Round bin",
+      "offer": {"kind": "node_group", "name": "Wastebasket"},
+      "settings": {"Seed": 2, "Squareness": 0.0, "Depth": 0.27}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Wastebasket",
+        "kind": "node_group",
+        "file": "Wastebasket.blend",
+        "settings": [
+          {"name": "Height", "type": "number", "unit": "m", "default": 0.31, "min": 0.1, "max": 0.9},
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.27, "min": 0.1, "max": 0.8, "description": "Across the top"},
+          {
+            "name": "Taper",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.78,
+            "min": 0.4,
+            "max": 1.0,
+            "description": "The size of the bottom, compared with the top"
+          },
+          {"name": "Squareness", "type": "number", "unit": "factor", "default": 0.5, "min": 0.0, "max": 1.0, "description": "0 is round"},
+          {"name": "Depth", "type": "number", "unit": "m", "default": 0.19, "min": 0.08, "max": 0.8, "description": "Front to back"},
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Plastic"],
+        "attributes": ["UVMap", "wear"]
+      },
+      {"name": "Wastebasket", "kind": "object", "file": "Wastebasket.blend"}
+    ]
   }
 }
